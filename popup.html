@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #0f0f12;
+    --surface: #18181c;
+    --surface-raised: #222228;
+    --surface-hover: #2b2b33;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.16);
+    --border-subtle: rgba(255, 255, 255, 0.05);
+    --text-primary: #f4f4f6;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --accent: #dc2626;
+    --accent-hover: #b91c1c;
+    --accent-active: #991b1b;
+    --success: #22c55e;
+    --error: #ef4444;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 10px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    width: 440px;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 16px;
+    user-select: none;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-logo-img {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    display: block;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
+  }
+  .brand-text {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .brand-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  .brand-ver {
+    font-size: 10px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    color: var(--text-muted);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Dropdown for Template */
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+  .header-btn {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--surface-raised);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: background 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+  }
+  .header-btn:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+  }
+  .header-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 28px;
+    background: #1c1c22;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    min-width: 165px;
+    z-index: 100;
+    padding: 4px;
+  }
+  .dropdown-menu.show {
+    display: block;
+  }
+  .dropdown-item {
+    padding: 6px 10px;
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 100ms var(--ease), color 100ms var(--ease);
+  }
+  .dropdown-item:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+  }
+  .dropdown-item svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+  }
+
+  .badge-count {
+    font-size: 11px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    background: var(--surface-raised);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    min-height: 18px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Input area */
+  .editor-wrapper {
+    position: relative;
+    margin-bottom: 8px;
+  }
+  textarea {
+    width: 100%;
+    height: 118px;
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+    transition: border-color 140ms var(--ease), background 140ms var(--ease);
+    user-select: text;
+  }
+  textarea:focus {
+    border-color: rgba(220, 38, 38, 0.6);
+    background: #1b1b20;
+    box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.3);
+  }
+  textarea.drag-over {
+    border-color: var(--accent);
+    background: rgba(220, 38, 38, 0.08);
+  }
+  textarea::placeholder {
+    color: var(--text-muted);
+  }
+
+  /* Toolbar buttons */
+  .row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .spacer { flex: 1; }
+
+  button {
+    height: 30px;
+    padding: 0 10px;
+    background: var(--surface-raised);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    outline: none;
+    transition: background 140ms var(--ease), border-color 140ms var(--ease), transform 80ms var(--ease);
+  }
+  button:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--border-hover);
+  }
+  button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  button svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--text-secondary);
+  }
+
+  .mini-btn {
+    height: 22px;
+    padding: 0 6px;
+    font-size: 11px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Stepper / Select row */
+  .stepper-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: 6px;
+  }
+  .stepper-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+  .stepper-nav button {
+    height: 26px;
+    padding: 0 8px;
+    font-size: 11px;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+  #video-select {
+    height: 26px;
+    background: var(--surface-raised);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 6px;
+    font-size: 11.5px;
+    font-weight: 500;
+    flex: 1;
+    min-width: 0;
+    outline: none;
+    cursor: pointer;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  #video-select:focus {
+    border-color: rgba(220, 38, 38, 0.6);
+  }
+  #video-select option {
+    background: #1c1c20;
+    color: var(--text-primary);
+  }
+
+  /* Options Row */
+  .options-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px;
+    margin-bottom: 8px;
+  }
+  .auto-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+  .auto-toggle input {
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* Preview Card */
+  .preview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px;
+    max-height: 150px;
+    overflow-y: auto;
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  .preview-empty {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 16px 8px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .preview-section {
+    margin-bottom: 10px;
+  }
+  .preview-section:last-child {
+    margin-bottom: 0;
+  }
+  .preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .preview-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .preview-counter {
+    font-size: 10px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+  }
+  .preview-value {
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.4;
+  }
+  .preview-title {
+    font-weight: 500;
+    color: #ffffff;
+  }
+  .preview-desc {
+    color: var(--text-secondary);
+    max-height: 50px;
+    overflow-y: auto;
+  }
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .tag-chip {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 1px 6px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  /* Submit Button Row */
+  .submit-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  button.primary {
+    flex: 1;
+    height: 38px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    border: 0;
+    border-radius: var(--radius-md);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  button.primary svg {
+    color: #ffffff;
+  }
+  button.primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+  button.primary:active:not(:disabled) {
+    background: var(--accent-active);
+    transform: scale(0.99);
+  }
+
+  button.secondary-action {
+    height: 38px;
+    padding: 0 12px;
+    font-size: 12px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  button.secondary-action:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--border-hover);
+  }
+
+  /* Status message */
+  #status {
+    min-height: 18px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+  #status.ok {
+    color: var(--success);
+  }
+  #status.err {
+    color: var(--error);
+  }
+
+  /* Draft Auto Card */
+  .draft-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 9px 11px;
+    margin-bottom: 8px;
+  }
+  .draft-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .draft-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .draft-title svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .draft-badge {
+    font-size: 10px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    color: var(--text-muted);
+    background: var(--surface-raised);
+    padding: 1px 6px;
+    border-radius: 10px;
+  }
+  .draft-badge.active {
+    color: var(--success);
+    background: rgba(34, 197, 94, 0.15);
+  }
+  .draft-desc {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 7px;
+    line-height: 1.35;
+  }
+  .draft-action-btn {
+    flex: 1;
+    height: 30px;
+    background: var(--surface-raised);
+    border: 1px solid rgba(220, 38, 38, 0.4);
+    color: #fca5a5;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+  }
+  .draft-action-btn:hover:not(:disabled) {
+    background: rgba(220, 38, 38, 0.2);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .draft-stop-btn {
+    height: 30px;
+    padding: 0 12px;
+    background: #7f1d1d;
+    border: 1px solid var(--error);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .draft-stop-btn:hover {
+    background: #991b1b;
+  }
+
+  /* Help details */
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 8px 12px;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-secondary);
+    outline: none;
+  }
+  summary:hover {
+    color: var(--text-primary);
+  }
+  details[open] summary {
+    margin-bottom: 6px;
+  }
+  details ul {
+    margin: 4px 0 6px 16px;
+  }
+  code {
+    background: var(--surface-raised);
+    padding: 1px 4px;
+    border-radius: var(--radius-sm);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color: var(--text-primary);
+  }
+  pre {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 6px 8px;
+    overflow-x: auto;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  .template-bar {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <img src="icons/icon32.png" width="22" height="22" alt="Logo" class="brand-logo-img">
+      <div class="brand-text">
+        <span class="brand-title">Metadata Filler</span>
+        <span class="brand-ver">v1.2</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="dropdown">
+        <button id="template-btn" class="header-btn" title="Download template files">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Template ▾
+        </button>
+        <div id="template-menu" class="dropdown-menu">
+          <div class="dropdown-item" id="menu-dl-csv">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"/></svg>
+            Spreadsheet (.csv)
+          </div>
+          <div class="dropdown-item" id="menu-dl-txt">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            Text blocks (.txt)
+          </div>
+          <div class="dropdown-item" id="menu-dl-json">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"/></svg>
+            JSON array (.json)
+          </div>
+        </div>
+      </div>
+      <span class="badge-count" id="count"></span>
+    </div>
+  </div>
+
+  <div class="editor-wrapper">
+    <textarea id="raw" placeholder="Paste video metadata, import a file, or drop it here..."></textarea>
+  </div>
+  
+  <input type="file" id="file-input" accept=".txt,.json,.csv,.tsv" style="display: none;">
+
+  <div class="row">
+    <button id="import-btn" title="Import from .txt, .json, .csv, or .tsv">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+      Import
+    </button>
+    <button id="save" title="Save edited metadata">
+      <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2zM17 21v-8H7v8M7 3v5h8"/></svg>
+      Save
+    </button>
+    <button id="export-btn" title="Export metadata to a file">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Export
+    </button>
+    <button id="clear" title="Clear all metadata">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      Clear
+    </button>
+  </div>
+
+  <div class="stepper-row">
+    <div class="stepper-nav">
+      <button id="prev" title="Previous video">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        Prev
+      </button>
+      <select id="video-select" title="Select video from file">
+        <option value="-1">No videos loaded</option>
+      </select>
+      <button id="next" title="Next video">
+        Next
+        <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="options-row">
+    <label class="auto-toggle" title="Automatically advance to the next video in your file">
+      <input type="checkbox" id="auto" checked>
+      <span>Auto-next</span>
+    </label>
+    <label class="auto-toggle" title="Automatically click Next 3x, select Public, click Publish, and click Close">
+      <input type="checkbox" id="auto-public" checked>
+      <span>Auto-Publish</span>
+    </label>
+    <label class="auto-toggle" title="Show or hide the floating tool on YouTube Studio page">
+      <input type="checkbox" id="show-widget" checked>
+      <span>In-page tool</span>
+    </label>
+  </div>
+
+  <div class="preview-card" id="preview">
+    <div class="preview-empty">
+      No videos loaded yet.<br>
+      Paste metadata or click <strong>Import</strong> above.<br>
+      <div style="margin-top: 8px; font-size: 11px; color: var(--text-muted);">
+        Download template: 
+        <a href="#" id="empty-dl-csv" style="color: var(--text-secondary); text-decoration: underline;">.csv</a> &bull; 
+        <a href="#" id="empty-dl-txt" style="color: var(--text-secondary); text-decoration: underline;">.txt</a> &bull; 
+        <a href="#" id="empty-dl-json" style="color: var(--text-secondary); text-decoration: underline;">.json</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="submit-row">
+    <button class="primary" id="submit" title="Fill metadata, advance wizard to Public, click Publish, and click Close">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Fill & Publish
+    </button>
+    <button class="secondary-action" id="btn-next-public" title="Only navigate wizard: Click Next 3x, select Public, click Publish, and click Close">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l10 8-10 8V4zM19 5v14"/></svg>
+      Publish & Close
+    </button>
+  </div>
+
+  <div class="draft-card" id="draft-card">
+    <div class="draft-header">
+      <div class="draft-title">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        <span>Auto-Detect & Publish Drafts</span>
+      </div>
+      <span class="draft-badge" id="popup-draft-badge">Scan</span>
+    </div>
+    <div class="draft-desc">
+      Runs in ascending row order (1 → 2 → 3 → 4...). Matches draft number (e.g. <em>"Short 15..."</em>) to <strong>Row #15</strong>, fills, and publishes.
+    </div>
+    <div style="display: flex; gap: 6px;">
+      <button class="draft-action-btn" id="btn-auto-drafts" title="Scan drafts on YouTube Studio, match numbers, fill metadata, and publish">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Auto-Process Drafts
+      </button>
+      <button class="draft-stop-btn" id="btn-stop-drafts" style="display: none;" title="Stop draft automation">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12"/></svg>
+        Stop
+      </button>
+    </div>
+  </div>
+  
+  <div id="status"></div>
+
+  <details>
+    <summary>Supported formats & instructions</summary>
+    <p style="margin: 6px 0 4px;"><strong>Import file:</strong> Load <code>.txt</code>, <code>.csv</code>, <code>.tsv</code>, or <code>.json</code> directly, or drag and drop onto the editor.</p>
+    <ul>
+      <li><strong>Text (.txt):</strong> Blocks separated by a line with <code>---</code></li>
+      <li><strong>Spreadsheets (.csv, .tsv):</strong> Columns for Title, Description, Tags</li>
+      <li><strong>JSON (.json):</strong> Array of <code>{"title":"", "description":"", "tags":[]}</code></li>
+    </ul>
+    <div class="template-bar">
+      <span>Get blank template:</span>
+      <div style="display: flex; gap: 4px;">
+        <button id="details-dl-csv" class="mini-btn" type="button" title="Download CSV template">.csv</button>
+        <button id="details-dl-txt" class="mini-btn" type="button" title="Download Text template">.txt</button>
+        <button id="details-dl-json" class="mini-btn" type="button" title="Download JSON template">.json</button>
+      </div>
+    </div>
+    <p style="margin: 8px 0 4px;"><strong>Text format example:</strong></p>
+<pre>TITLE: My first video
+DESCRIPTION: Line one of description
+Line two of description
+TAGS: tag one, tag two, tag three
+---
+TITLE: My second video
+DESCRIPTION: Video description here
+TAGS: tag four, tag five</pre>
+  </details>
+
+  <script src="popup.js"></script>
+</body>
+</html>

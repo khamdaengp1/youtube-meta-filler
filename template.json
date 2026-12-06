@@ -1,0 +1,35 @@
+[
+  {
+    "title": "Episode 1: How to Build Your First Web App",
+    "description": "In this video, we walk through the steps to build and launch your first web application from scratch.\n\nTimestamps:\n0:00 - Introduction\n1:30 - Setup & Installation\n5:45 - Building the UI\n12:20 - Testing & Deployment\n\nLinks & Resources:\n- GitHub Repository: https://github.com/example/project\n- Documentation: https://example.com/docs\n\nSubscribe for weekly tutorials!",
+    "tags": [
+      "web development",
+      "coding tutorial",
+      "beginner programming",
+      "javascript",
+      "software engineering"
+    ]
+  },
+  {
+    "title": "Episode 2: Mastering CSS Flexbox & Grid",
+    "description": "Learn everything you need to know about modern CSS layouts with Flexbox and CSS Grid.\n\nTopics covered:\n- Flexbox axis alignment\n- Grid templates & responsive layouts\n- Common layout patterns\n\nDon't forget to like and subscribe!",
+    "tags": [
+      "css",
+      "web design",
+      "flexbox",
+      "css grid",
+      "frontend tutorial"
+    ]
+  },
+  {
+    "title": "Episode 3: Deploying Full-Stack Apps to the Cloud",
+    "description": "Step-by-step guide to deploying your frontend and backend to production environments with CI/CD.\n\nCheck the links below for the configuration files and deployment scripts.",
+    "tags": [
+      "devops",
+      "cloud deployment",
+      "docker",
+      "hosting",
+      "tutorial"
+    ]
+  }
+]

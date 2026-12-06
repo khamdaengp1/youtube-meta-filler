@@ -1,0 +1,32 @@
+TITLE: Episode 1: How to Build Your First Web App
+DESCRIPTION: In this video, we walk through the steps to build and launch your first web application from scratch.
+
+Timestamps:
+0:00 - Introduction
+1:30 - Setup & Installation
+5:45 - Building the UI
+12:20 - Testing & Deployment
+
+Links & Resources:
+- GitHub Repository: https://github.com/example/project
+- Documentation: https://example.com/docs
+
+Subscribe for weekly tutorials!
+TAGS: web development, coding tutorial, beginner programming, javascript, software engineering
+---
+TITLE: Episode 2: Mastering CSS Flexbox & Grid
+DESCRIPTION: Learn everything you need to know about modern CSS layouts with Flexbox and CSS Grid.
+
+Topics covered:
+- Flexbox axis alignment
+- Grid templates & responsive layouts
+- Common layout patterns
+
+Don't forget to like and subscribe!
+TAGS: css, web design, flexbox, css grid, frontend tutorial
+---
+TITLE: Episode 3: Deploying Full-Stack Apps to the Cloud
+DESCRIPTION: Step-by-step guide to deploying your frontend and backend to production environments with CI/CD.
+
+Check the links below for the configuration files and deployment scripts.
+TAGS: devops, cloud deployment, docker, hosting, tutorial
